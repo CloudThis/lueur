@@ -208,16 +208,23 @@ function highlight(sql) {
 // ---- Éditeur SQL avec couleurs et numéros de ligne ----
 function createEditor(container, initial, onRun, onChange) {
   container.innerHTML =
-    '<div class="editor"><div class="gutter">1</div><div class="code"><pre></pre>' +
+    '<div class="editor"><div class="gutter"><div class="gutter-in">1</div></div><div class="code"><pre></pre>' +
     '<textarea spellcheck="false" wrap="off" placeholder="Écris ton SQL ici…"></textarea></div></div>';
-  const ta = $('textarea', container), pre = $('pre', container), gutter = $('.gutter', container);
+  const ta = $('textarea', container), pre = $('pre', container), gutter = $('.gutter', container), lines = $('.gutter-in', container);
+  // la colonne des numéros ne doit jamais dépasser la hauteur de la zone de code :
+  // ses numéros sont dans un bloc posé par-dessus, qu'on décale avec le défilement
+  const sync = () => {
+    pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft;
+    lines.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)';
+  };
   const refresh = () => {
     pre.innerHTML = highlight(ta.value) + '\n';
     const n = ta.value.split('\n').length;
-    gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    lines.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    gutter.style.width = 'calc(' + Math.max(2, String(n).length) + 'ch + 24px)';
     if (onChange) onChange(ta.value);
+    sync();
   };
-  const sync = () => { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop; };
   ta.addEventListener('input', refresh);
   ta.addEventListener('scroll', sync);
   // auto-complétion (complete.js) : branchée avant les autres touches pour garder Entrée / Tab

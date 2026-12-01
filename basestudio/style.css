@@ -429,17 +429,20 @@ table.grid td.link:hover { text-decoration: underline; }
 }
 .editor:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .editor .gutter {
-  flex: none; padding: 12px 10px 12px 14px; text-align: right; color: var(--muted); opacity: .55;
-  user-select: none; white-space: pre; overflow: hidden; min-width: 44px;
+  flex: none; position: relative; color: var(--muted); opacity: .55;
+  user-select: none; overflow: hidden; min-width: 44px; box-sizing: border-box;
   border-right: var(--border-w) solid var(--border);
 }
+/* les numéros sont posés par-dessus : la colonne garde la hauteur de la zone de code */
+.editor .gutter-in { position: absolute; top: 0; left: 0; right: 0; padding: 12px 10px 12px 0; text-align: right; white-space: pre; will-change: transform; }
 .editor .code { position: relative; flex: 1; height: 240px; min-height: 120px; resize: vertical; overflow: hidden; }
 .editor pre, .editor textarea {
   margin: 0; padding: 12px 14px; position: absolute; inset: 0;
   font: inherit; line-height: inherit; white-space: pre; overflow: auto; tab-size: 4;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important;
 }
-.editor pre { pointer-events: none; color: var(--text); overflow: hidden; }
+/* padding du bas plus grand : le texte coloré peut défiler aussi loin que la zone de saisie (même avec sa barre horizontale) */
+.editor pre { pointer-events: none; color: var(--text); overflow: hidden; padding-bottom: 40px; padding-right: 40px; }
 .editor textarea { color: transparent; caret-color: var(--accent); resize: none; outline: none; }
 .editor textarea::selection { background: var(--accent-line); color: transparent; }
 .syn-k { color: var(--syn-keyword); font-weight: 600; }

@@ -1,11 +1,8 @@
 {
-    "version":  "1.2.0",
-    "date":  "2026-11-26",
+    "version":  "1.2.1",
+    "date":  "2026-12-01",
     "notes":  [
-                  "Glisser-déposer un fichier .sql ou .csv sur la fenêtre pour l\u0027importer",
-                  "Bouton « ↩ Annuler » (ou Ctrl+Z) après une modification ou une suppression de ligne",
-                  "Garde-fou : confirmation avant un DELETE / UPDATE sans WHERE, un TRUNCATE ou un DROP",
-                  "« ✨ Mettre en forme » le SQL (Ctrl+Maj+F)"
+                  "Éditeur SQL : les numéros de ligne restent alignés avec le texte quand on fait défiler un long script"
               ],
     "files":  [
                   {
@@ -18,7 +15,7 @@
                   },
                   {
                       "path":  "app.js",
-                      "sha256":  "e8af951d7ecc7510f3cc3cd61f0eb5b867bef7d865feac46e6d85e105c61f3e7"
+                      "sha256":  "6aa4e4498c0524e17f753335b8c38e6c73443452ffe36b4708237796842fcd3b"
                   },
                   {
                       "path":  "backups.js",
@@ -114,7 +111,7 @@
                   },
                   {
                       "path":  "style.css",
-                      "sha256":  "56dcd74d4dccc6a736656d6adbadbcc9024f68262812eca5042a6da5d673f9a7"
+                      "sha256":  "f9ff7f310748cb39eb638c7600c20845435a63c6d47fc27ffce343f97abc4382"
                   },
                   {
                       "path":  "theme.js",
