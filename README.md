@@ -1,6 +1,6 @@
 # BaseStudio
 
-Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour Windows + XAMPP, avec une apparence 100 % personnalisable.
+Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour **Windows** et **Linux** (avec XAMPP ou Apache + PHP), avec une apparence 100 % personnalisable.
 
 - Bases et tables en tuiles colorées, recherche rapide **Ctrl+K**
 - Parcourir, modifier, insérer (listes déroulantes pour les clés étrangères), import **CSV**, export `.sql`
@@ -13,7 +13,7 @@ Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour Windows + XAMPP
 - **Glisser-déposer** d'un `.sql` / `.csv`, **↩ Annuler** une modif, **garde-fou** contre les DELETE sans WHERE, **mise en forme** du SQL
 - Thèmes, polices, couleurs, fond d'écran, CSS personnalisé
 
-## Installer
+## Installer sous Windows
 
 1. Installe [XAMPP](https://www.apachefriends.org/fr/) dans `C:\xampp` (le choix par défaut).
 2. Ici, clique sur le bouton vert **Code** puis **Download ZIP**.
@@ -21,14 +21,36 @@ Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour Windows + XAMPP
    Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires** puis **Exécuter quand même**.
 4. Un raccourci **BaseStudio** apparaît sur le Bureau.
 
-## Lancer
+**Lancer** : dans le panneau XAMPP, **Start** pour **Apache** et **MySQL**, puis double-clic sur le raccourci **BaseStudio** et **Se connecter** (`localhost` / `3306` / `root` / mot de passe vide).
 
-1. Dans le panneau XAMPP, clique sur **Start** pour **Apache** et **MySQL**.
-2. Double-clique sur le raccourci **BaseStudio**.
-3. **Se connecter** (`localhost` / `3306` / `root` / mot de passe vide).
+## Installer sous Linux
+
+Il faut l'un des deux :
+- [XAMPP pour Linux](https://www.apachefriends.org/fr/) (installé dans `/opt/lampp`) ;
+- ou Apache + PHP + MariaDB, par exemple sous Debian / Ubuntu :
+  `sudo apt install apache2 php libapache2-mod-php php-mysql mariadb-server`
+
+Puis :
+
+```bash
+git clone https://github.com/CloudThis/basestudio.git   # ou Code > Download ZIP, puis décompresser
+cd basestudio
+bash installer.sh
+```
+
+Le script demande le mot de passe `sudo`, copie l'appli dans `/opt/lampp/htdocs/basestudio` (ou `/var/www/html/basestudio`), donne les fichiers à l'utilisateur d'Apache (pour que les mises à jour marchent), crée le dossier des sauvegardes et un lanceur **BaseStudio** (menu des applications et Bureau).
+
+**Lancer** :
+- XAMPP : `sudo /opt/lampp/lampp start`, puis le lanceur BaseStudio ; connexion `localhost` / `3306` / `root` / mot de passe vide.
+- Apache + MariaDB : `sudo systemctl start apache2 mariadb`, puis le lanceur. Sous Debian / Ubuntu, `root` ne peut se connecter qu'avec `sudo` : crée une fois ton propre compte :
+  `sudo mysql -e "CREATE USER 'moi'@'localhost' IDENTIFIED BY 'motdepasse'; GRANT ALL ON *.* TO 'moi'@'localhost' WITH GRANT OPTION;"`
+
+Sans lanceur, ouvre simplement http://localhost/basestudio/index.php dans ton navigateur.
 
 ## Mises à jour
 
 Quand une nouvelle version est publiée, un bouton **⬆ Mise à jour** apparaît dans l'appli (en haut à droite et sur l'écran de connexion). Un clic montre les nouveautés, puis **Installer** fait tout : tes bases, tes thèmes et tes réglages ne sont pas touchés. Pour vérifier à la main : **Ctrl+K** puis « Vérifier les mises à jour ». Après une mise à jour, une fenêtre « Quoi de neuf » montre les nouveautés, et si la nouvelle version pose problème, tu peux revenir à la précédente (clic sur le numéro de version > « Revenir à la version … »).
+
+Sous Linux, si l'appli dit qu'Apache n'a pas le droit de remplacer les fichiers, relance `bash installer.sh` (ou la commande `sudo chown …` affichée).
 
 Le détail de toutes les fonctions est dans [`basestudio/README.md`](basestudio/README.md).

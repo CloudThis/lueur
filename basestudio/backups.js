@@ -92,7 +92,17 @@
         : '<p class="muted">Aucune sauvegarde pour l\'instant. Clique sur « 💾 Sauvegarder maintenant ».</p>') + '</div>';
 
     const again = () => screen(view, only).catch(e => toast(e.message, 'error'));
-    $('#bk-open', view).onclick = () => window.api.backupOpen();
+    $('#bk-open', view).onclick = async () => {
+      const res = await window.api.backupOpen();
+      if (!res.ok) return toast(res.error, 'error');
+      // Linux : Apache ne peut pas ouvrir le gestionnaire de fichiers, on montre le chemin
+      if (res.data && res.data.opened === false) {
+        try { await navigator.clipboard.writeText(res.data.dir); } catch (e) {}
+        modal('<h3>📂 Dossier des sauvegardes</h3><p>Ouvre ce dossier dans ton gestionnaire de fichiers (le chemin est copié) :</p>' +
+          '<div class="sql-preview">' + h(res.data.dir) + '</div><p class="muted small">Ou dans un terminal : <code>xdg-open "' + h(res.data.dir) + '"</code></p>' +
+          '<div class="modal-actions"><button class="btn primary" data-x>OK</button></div>', (back, close) => { $('[data-x]', back).onclick = close; });
+      }
+    };
 
     // réglages : enregistrés tout de suite
     const save = async () => {
@@ -124,7 +134,7 @@
       if (!res.ok) return toast(res.error, 'error');
       const name = x.file.replace(/\.gz$/, '');
       window.api.download(name, res.data, 'application/sql;charset=utf-8');
-      toast('Fichier enregistré : Téléchargements\\' + name, 'success');
+      toast('Fichier enregistré : ' + dlPath(name), 'success');
     });
     $$('[data-rm]', view).forEach(b => b.onclick = async () => {
       const x = items[b.dataset.rm];

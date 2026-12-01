@@ -1,5 +1,5 @@
 // =====================================================================
-//  BaseStudio - version navigateur (Edge + XAMPP)
+//  BaseStudio - version navigateur (XAMPP / Apache, sous Windows ou Linux)
 //  Crée "window.api" : toutes les demandes de l'interface passent par
 //  api.php (connexion, requêtes, export / import, mises à jour).
 // =====================================================================
@@ -18,11 +18,15 @@
       try { return JSON.parse(text); }
       catch (e) { return { ok: false, error: 'Réponse inattendue de PHP :\n' + text.slice(0, 400) }; }
     } catch (e) {
-      return { ok: false, error: 'Impossible de joindre Apache. Vérifie qu\'Apache est bien démarré dans XAMPP.', code: 'ECONNREFUSED' };
+      return { ok: false, error: 'Impossible de joindre Apache. Vérifie qu\'Apache est bien démarré (' + (window.isWindows ? 'bouton « Start » du panneau XAMPP' : 'sudo /opt/lampp/lampp start, ou sudo systemctl start apache2') + ').', code: 'ECONNREFUSED' };
     }
   }
 
   // Télécharge un texte sous forme de fichier
+  // où le navigateur range un fichier téléchargé (pour le message affiché)
+  window.isWindows = /Win/i.test(navigator.userAgentData ? navigator.userAgentData.platform : navigator.platform);
+  window.dlPath = name => 'Téléchargements' + (window.isWindows ? '\\' : '/') + name;
+
   function download(name, content, type) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([content], { type: type || 'text/plain;charset=utf-8' }));
@@ -159,7 +163,7 @@
         let error = res.error;
         if (/max_allowed_packet|packet.*bigger|gone away/i.test(error))
           error += '\n\nUne seule requête du fichier est plus grosse que la limite du serveur (' + Math.round(max / 1024) + ' Ko). ' +
-            'Augmente « max_allowed_packet » dans C:\\xampp\\mysql\\bin\\my.ini (ex : 64M) puis redémarre MySQL.';
+            'Augmente « max_allowed_packet » (ex : 64M) dans ' + (window.isWindows ? 'C:\\xampp\\mysql\\bin\\my.ini' : '/opt/lampp/etc/my.cnf (XAMPP) ou /etc/mysql/my.cnf') + ' puis redémarre MySQL.';
         return { ok: false, error, failed: { index: stmts.indexOf(batch[k], first) + 1, total, sql: core(batch[k]).slice(0, 400) } };
       }
       if (onProgress) onProgress(i, total);
@@ -178,7 +182,7 @@
       if (!res.ok) return res;
       const name = (table ? database + '_' + table : database) + '.sql';
       download(name, res.data, 'application/sql;charset=utf-8');
-      return { ok: true, data: 'Téléchargements\\' + name };
+      return { ok: true, data: dlPath(name) };
     },
 
     // onProgress(faites, total) est appelé pendant l'import
@@ -204,7 +208,7 @@
     backupOpen: () => call('backup_open'),
     download,
 
-    saveFile: async (name, content) => ({ ok: true, data: 'Téléchargements\\' + download(name, content) }),
+    saveFile: async (name, content) => ({ ok: true, data: dlPath(download(name, content)) }),
     openFile: async () => ({ ok: true, data: null })
   };
 })();

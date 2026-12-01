@@ -4,8 +4,12 @@
 BaseStudio est un gestionnaire de bases MySQL (comme phpMyAdmin), avec des thèmes
 qu'on peut personnaliser à fond.
 
-Ce qu'il te faut
-----------------
+Sous LINUX : ne lis pas la suite, lance simplement dans un terminal, depuis ce dossier :
+    bash installer.sh
+(le README.md explique tout, y compris XAMPP pour Linux ou Apache + MariaDB).
+
+Ce qu'il te faut (Windows)
+--------------------------
 - Windows avec Microsoft Edge (déjà installé sur tous les Windows 10/11).
 - XAMPP : https://www.apachefriends.org/fr/  (installe-le dans C:\xampp, c'est le choix par défaut).
 

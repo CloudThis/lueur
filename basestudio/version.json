@@ -1,25 +1,27 @@
 {
-    "version":  "1.2.1",
+    "version":  "1.3.0",
     "date":  "2026-12-01",
     "notes":  [
-                  "Éditeur SQL : les numéros de ligne restent alignés avec le texte quand on fait défiler un long script"
+                  "BaseStudio marche aussi sous Linux : installation avec « bash installer.sh » (XAMPP pour Linux ou Apache + PHP + MariaDB)",
+                  "Sauvegardes : chemins compatibles Windows et Linux",
+                  "Mises à jour : message clair si Apache n\u0027a pas le droit de remplacer les fichiers"
               ],
     "files":  [
                   {
                       "path":  "api.php",
-                      "sha256":  "4162990d2eb33bb03a80debce0211ac75ecf9ce8d0861a8e6a121cd5fa756455"
+                      "sha256":  "28e314e2328c347d2bd707603fedc04915f9552efb83ca6e45ccc6e5e17a9896"
                   },
                   {
                       "path":  "api-web.js",
-                      "sha256":  "a3b1eaa330ff5052913d31c404d739f779ac17ed859f4e42b11da3c99f5bcb2d"
+                      "sha256":  "9a5164ea395d8347c9dae8f722b27e7c10c9fec571ac2cfacb201344eec011a1"
                   },
                   {
                       "path":  "app.js",
-                      "sha256":  "6aa4e4498c0524e17f753335b8c38e6c73443452ffe36b4708237796842fcd3b"
+                      "sha256":  "80aac536e1798a8d7e0df83bb30ff5b25ef7c1e5e7567c780d930903e79595bb"
                   },
                   {
                       "path":  "backups.js",
-                      "sha256":  "561fb7232070c2f4c371c0a6a7035fc3bda82e95fab687f65fc6a5352b2fd200"
+                      "sha256":  "14fb0dd09d568dcde2611a7fb51f7fadd71354904350452ae325df59087cbc99"
                   },
                   {
                       "path":  "basestudio.ico",
@@ -31,7 +33,7 @@
                   },
                   {
                       "path":  "charts.js",
-                      "sha256":  "c66be13f2f20d03b7bddc86f28b7573d7564009feb2e0aa3165e35f3f5442956"
+                      "sha256":  "aa9f64d4a65554a932f63aa2547a650134f702ca7dc2fa00d04585b7f245a198"
                   },
                   {
                       "path":  "compare.js",
@@ -55,7 +57,7 @@
                   },
                   {
                       "path":  "index.html",
-                      "sha256":  "edc404d0cd09cb9f1f297ac5f4d43e6343408842ec2bfc014c841a81abccc0be"
+                      "sha256":  "8c64ae6fe65b25f5812b4af7f2412fe1777942b806b7c9203dc88a8f73654837"
                   },
                   {
                       "path":  "index.php",
@@ -75,7 +77,7 @@
                   },
                   {
                       "path":  "README.md",
-                      "sha256":  "a7c3e97a522e66dd18d410a84477e20ead019f90f2a2257678726c6d08e443a2"
+                      "sha256":  "eb1b3cd27b8012ea896cd69123ecba3e31fa70e86c34165dcfc4559d40bbf735"
                   },
                   {
                       "path":  "relations.js",
@@ -87,7 +89,7 @@
                   },
                   {
                       "path":  "schema.js",
-                      "sha256":  "dcb5b9c2cd3ea98a07f4c269313d1e58274e4bd87220ba8a9e772d21f51c272d"
+                      "sha256":  "090311e5a744bec7a3ea3593eeabcdf7c2f13904c15ea255903f380fc80dd5ea"
                   },
                   {
                       "path":  "search.js",
@@ -127,11 +129,11 @@
                   },
                   {
                       "path":  "update.js",
-                      "sha256":  "fac5205e70c8b579bf9dd3ec8336c505eb202fb196c19d6d729c308f627a80e3"
+                      "sha256":  "68d79bd31358e23d9f38495336b3e8763a80fe3697b7620f49212f124ba28af1"
                   },
                   {
                       "path":  "users.js",
-                      "sha256":  "7d00525be12323dbd188365c39bce0f1c5e5e227e6ef40f5d8eccae017d63cec"
+                      "sha256":  "c39e7670ab6d833459bfea403ac982ed60797ee918f44d978949b2626919b720"
                   },
                   {
                       "path":  "views.js",

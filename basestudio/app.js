@@ -323,7 +323,7 @@ async function connect(cfg) {
 
   if (!res.ok) {
     let msg = res.error;
-    if (res.code === 'ECONNREFUSED') msg = 'Impossible de joindre le serveur. Vérifie que MySQL est bien démarré dans XAMPP (bouton « Start »).';
+    if (res.code === 'ECONNREFUSED') msg = 'Impossible de joindre le serveur. Vérifie que MySQL est bien démarré (' + (window.isWindows ? 'bouton « Start » du panneau XAMPP' : 'sudo /opt/lampp/lampp start, ou sudo systemctl start mariadb') + ').';
     if (res.code === 'ER_ACCESS_DENIED_ERROR') msg = 'Utilisateur ou mot de passe incorrect.';
     $('#login-error').textContent = msg;
     $('#login-error').hidden = false;

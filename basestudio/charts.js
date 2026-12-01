@@ -146,14 +146,14 @@
         $$('[data-exp]', back).forEach(b => b.onclick = () => {
           if (!current) return;
           const name = 'graphique.' + b.dataset.exp;
-          if (b.dataset.exp === 'svg') { window.api.download(name, current, 'image/svg+xml'); return toast('Image enregistrée : Téléchargements\\' + name, 'success'); }
+          if (b.dataset.exp === 'svg') { window.api.download(name, current, 'image/svg+xml'); return toast('Image enregistrée : ' + dlPath(name), 'success'); }
           const img = new Image();
           img.onload = () => {
             const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
             const x = c.getContext('2d'); x.scale(2, 2); x.drawImage(img, 0, 0);
             const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = name;
             document.body.appendChild(a); a.click(); a.remove();
-            toast('Image enregistrée : Téléchargements\\' + name, 'success');
+            toast('Image enregistrée : ' + dlPath(name), 'success');
           };
           img.onerror = () => toast('Impossible de créer l\'image', 'error');
           img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(current);

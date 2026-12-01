@@ -1,6 +1,6 @@
 <?php
 // =====================================================================
-//  BaseStudio - partie serveur (version Edge / XAMPP)
+//  BaseStudio - partie serveur (Apache + PHP : XAMPP sous Windows ou Linux)
 //  L'interface envoie ici des demandes en JSON, ce fichier parle à
 //  MySQL avec mysqli et renvoie la réponse en JSON.
 // =====================================================================
@@ -20,7 +20,7 @@ session_start();
 
 // ---------------------------------------------------------------------
 //  Le mot de passe MySQL n'est jamais écrit en clair sur le disque.
-//  PHP garde la session dans un fichier (C:\xampp\tmp) : on y range le
+//  PHP garde la session dans un fichier (dossier tmp de PHP) : on y range le
 //  mot de passe CHIFFRÉ (AES-256-GCM). La clé, elle, reste dans un cookie
 //  du navigateur (HttpOnly, effacé à la fermeture de l'appli). Le fichier
 //  de session seul ne permet donc pas de retrouver le mot de passe.
@@ -175,6 +175,14 @@ function http_get($url) {
 function raw_url($ref, $path) {
     return 'https://raw.githubusercontent.com/' . UPDATE_REPO . '/' . $ref . '/basestudio/' . implode('/', array_map('rawurlencode', explode('/', $path)));
 }
+// le dossier de l'appli et tous ses fichiers peuvent-ils être remplacés par Apache ?
+function app_writable() {
+    if (!is_writable(__DIR__)) return false;
+    foreach (scandir(__DIR__) as $e) if (is_file(__DIR__ . "/$e") && !is_writable(__DIR__ . "/$e")) return false;
+    $bak = __DIR__ . '/_sauvegarde';
+    if (is_dir($bak) && !is_writable($bak)) return false;
+    return true;
+}
 function local_version() {
     $v = json_decode((string)@file_get_contents(__DIR__ . '/version.json'), true);
     return is_array($v) && !empty($v['version']) ? $v['version'] : '0.0.0';
@@ -248,24 +256,47 @@ function dump_db($c, $db, $only, $withData) {
 
 // ---------------------------------------------------------------------
 //  Sauvegardes : fichiers .sql.gz rangés HORS du dossier web
-//  (Documents\BaseStudio\Sauvegardes, sinon C:\xampp\basestudio-sauvegardes)
+//  Windows : Documents\BaseStudio\Sauvegardes (sinon C:\xampp\basestudio-sauvegardes)
+//  Linux   : ~/Documents/BaseStudio/Sauvegardes si Apache peut y écrire, sinon
+//            le dossier au-dessus du site (/opt/lampp/basestudio-sauvegardes,
+//            /var/www/basestudio-sauvegardes) créé par installer.sh
 //  Nom d'un fichier : <base encodée>__AAAA-MM-JJ_HH-MM-SS.sql.gz
 // ---------------------------------------------------------------------
-function backup_dir() {
-    $home = getenv('USERPROFILE');
-    $dir = ($home && is_dir($home . '\\Documents')) ? $home . '\\Documents\\BaseStudio\\Sauvegardes' : dirname(__DIR__, 2) . '\\basestudio-sauvegardes';
-    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) fail('Impossible de créer le dossier des sauvegardes : ' . $dir);
-    return $dir;
+function is_windows() { return PHP_OS_FAMILY === 'Windows'; }
+// l'utilisateur sous lequel tourne Apache (daemon, www-data, apache…)
+function web_user() {
+    if (function_exists('posix_geteuid') && ($u = @posix_getpwuid(posix_geteuid()))) return $u['name'];
+    return get_current_user();
 }
+// le message à afficher quand Apache n'a pas le droit d'écrire dans un dossier
+function rights_help($dir) {
+    if (is_windows()) return "Windows refuse d'écrire dans « $dir ».";
+    return "Apache (utilisateur « " . web_user() . " ») n'a pas le droit d'écrire dans « $dir ». Dans un terminal :\nsudo chown -R " . web_user() . " '$dir'";
+}
+function backup_dir() {
+    static $dir = null;
+    if ($dir) return $dir;
+    $home = getenv('USERPROFILE') ?: getenv('HOME');
+    $cands = [];
+    if ($home && is_dir("$home/Documents")) $cands[] = "$home/Documents/BaseStudio/Sauvegardes";
+    $cands[] = dirname(__DIR__, 2) . '/basestudio-sauvegardes';
+    foreach ($cands as $d) {
+        if (is_dir($d) ? is_writable($d) : @mkdir($d, 0700, true)) return $dir = str_replace('/', DIRECTORY_SEPARATOR, $d);
+    }
+    $want = str_replace('/', DIRECTORY_SEPARATOR, end($cands));
+    if (is_windows()) fail('Impossible de créer le dossier des sauvegardes : ' . $want);
+    fail("Apache (utilisateur « " . web_user() . " ») ne peut pas créer le dossier des sauvegardes. Dans un terminal :\nsudo mkdir -p '$want' && sudo chown " . web_user() . " '$want'");
+}
+function backup_path($name) { return backup_dir() . DIRECTORY_SEPARATOR . $name; }
 function backup_file($name) {
     if (!is_string($name) || !preg_match('/^[A-Za-z0-9%._-]+__\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(_auto)?\.sql\.gz$/', $name)) fail('Nom de sauvegarde invalide');
-    $f = backup_dir() . '\\' . $name;
+    $f = backup_path($name);
     if (!is_file($f)) fail('Cette sauvegarde n\'existe plus');
     return $f;
 }
 function backup_list() {
     $out = [];
-    foreach (glob(backup_dir() . '\\*.sql.gz') ?: [] as $f) {
+    foreach (glob(backup_path('*.sql.gz')) ?: [] as $f) {
         $n = basename($f);
         if (!preg_match('/^(.+)__(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)-(\d\d)(_auto)?\.sql\.gz$/', $n, $m)) continue;
         $out[] = ['file' => $n, 'db' => rawurldecode($m[1]), 'date' => "$m[2]-$m[3]-$m[4]T$m[5]:$m[6]:$m[7]", 'auto' => !empty($m[8]), 'size' => filesize($f)];
@@ -273,7 +304,7 @@ function backup_list() {
     usort($out, fn($a, $b) => strcmp($b['date'], $a['date']));
     return $out;
 }
-function backup_config_path() { return backup_dir() . '\\reglages.json'; }
+function backup_config_path() { return backup_path('reglages.json'); }
 function backup_config() {
     $j = @json_decode(@file_get_contents(backup_config_path()), true);
     return is_array($j) ? $j : ['dbs' => new stdClass()];
@@ -282,7 +313,7 @@ function backup_config() {
 function backup_prune($db, $keep) {
     if ($keep < 1) return;
     $auto = array_values(array_filter(backup_list(), fn($b) => $b['db'] === $db && $b['auto']));
-    foreach (array_slice($auto, $keep) as $b) @unlink(backup_dir() . '\\' . $b['file']);
+    foreach (array_slice($auto, $keep) as $b) @unlink(backup_path($b['file']));
 }
 
 
@@ -305,7 +336,8 @@ try {
             $current = local_version();
             reply(['current' => $current, 'latest' => $remote['version'], 'date' => $remote['date'] ?? '',
                    'notes' => array_values(array_filter((array)($remote['notes'] ?? []), 'is_string')),
-                   'ref' => $ref, 'newer' => version_compare($remote['version'], $current, '>')]);
+                   'ref' => $ref, 'newer' => version_compare($remote['version'], $current, '>'),
+                   'writable' => app_writable(), 'help' => app_writable() ? '' : rights_help(__DIR__)]);
         }
 
         // Télécharge la nouvelle version, vérifie chaque fichier, sauvegarde l'ancienne, puis remplace
@@ -321,6 +353,7 @@ try {
             $bak = __DIR__ . '/_sauvegarde';
             $names = array_values(array_filter(scandir($bak) ?: [], fn($e) => is_file("$bak/$e") && preg_match('/^[A-Za-z0-9_.-]+$/', $e)));
             if (!in_array('version.json', $names, true)) fail('Aucune version précédente n\'est gardée sur ce PC.');
+            if (!app_writable()) fail('Impossible de revenir en arrière. ' . rights_help(__DIR__));
             $old = []; foreach ($names as $e) $old[$e] = file_get_contents("$bak/$e");
             $cur = []; foreach (scandir(__DIR__) as $e) if (is_file(__DIR__ . "/$e")) $cur[$e] = file_get_contents(__DIR__ . "/$e");
             foreach ($old as $e => $data) {
@@ -338,6 +371,7 @@ try {
         case 'update_install': {
             $ref = (string)($in['ref'] ?? 'main');
             if (!valid_ref($ref)) fail('Version demandée invalide.');
+            if (!app_writable()) fail('Impossible d\'installer la mise à jour. ' . rights_help(__DIR__));
             [$code, $manifest] = http_get(raw_url($ref, 'version.json'));
             $remote = $code === 200 ? json_decode($manifest, true) : null;
             if (!is_array($remote) || empty($remote['files'])) fail('Impossible de lire la liste des fichiers de la mise à jour.');
@@ -416,9 +450,9 @@ try {
             $sql = dump_db($c, $db, null, true);
             $name = rawurlencode($db) . '__' . date('Y-m-d_H-i-s') . ($auto ? '_auto' : '') . '.sql.gz';
             $name = str_replace(['~', '+'], ['%7E', '%2B'], $name);
-            if (file_put_contents(backup_dir() . '\\' . $name, gzencode($sql, 6)) === false) fail('Impossible d\'écrire la sauvegarde');
+            if (@file_put_contents(backup_path($name), gzencode($sql, 6)) === false) fail('Impossible d\'écrire la sauvegarde. ' . rights_help(backup_dir()));
             if ($auto) backup_prune($db, (int)($in['keep'] ?? 7));
-            reply(['file' => $name, 'size' => filesize(backup_dir() . '\\' . $name)]);
+            reply(['file' => $name, 'size' => filesize(backup_path($name))]);
         }
         case 'backup_get': {
             $sql = gzdecode(file_get_contents(backup_file($in['file'] ?? '')));
@@ -437,13 +471,15 @@ try {
                 $freq = in_array($r['freq'] ?? '', ['launch', 'day', 'week'], true) ? $r['freq'] : null;
                 if ($freq) $clean[(string)$db] = ['freq' => $freq, 'keep' => max(1, min(100, (int)($r['keep'] ?? 7)))];
             }
-            file_put_contents(backup_config_path(), json_encode(['dbs' => (object)$clean], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            @file_put_contents(backup_config_path(), json_encode(['dbs' => (object)$clean], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
             reply(['dbs' => (object)$clean]);
         }
         case 'backup_open': {
-            // ouvre le dossier dans l'explorateur Windows
+            // Windows : ouvre le dossier dans l'Explorateur. Linux : Apache tourne sous un autre
+            // utilisateur, sans accès au bureau : l'interface affiche le chemin à la place.
+            if (!is_windows()) reply(['opened' => false, 'dir' => backup_dir()]);
             pclose(popen('start "" explorer.exe ' . escapeshellarg(backup_dir()), 'r'));
-            reply(true);
+            reply(['opened' => true, 'dir' => backup_dir()]);
         }
 
         case 'import': {

@@ -16,9 +16,16 @@ L'appli s'ouvre dans sa propre fenêtre Edge, sans rien installer d'autre que XA
 - **Le raccourci** : il ouvre Edge en mode appli sur `http://localhost/basestudio/`. Pour le recréer, relance `INSTALLER.bat`.
 - **L'ancienne version** après une mise à jour : `C:\xampp\htdocs\basestudio\_sauvegarde\`.
 
+### Sous Linux
+
+- **Installation** : `bash installer.sh` (XAMPP pour Linux dans `/opt/lampp`, ou Apache + PHP + MariaDB).
+- **L'appli** : `/opt/lampp/htdocs/basestudio/` ou `/var/www/html/basestudio/`. Elle appartient à l'utilisateur d'Apache (`daemon`, `www-data`…), sinon les mises à jour ne pourraient pas remplacer les fichiers : l'appli le signale et donne la commande `sudo chown` à taper.
+- **Démarrer** : `sudo /opt/lampp/lampp start` (XAMPP) ou `sudo systemctl start apache2 mariadb`.
+- **Le lanceur** (menu des applications et Bureau) ouvre Chrome, Chromium ou Edge en mode appli, sinon ton navigateur habituel.
+
 ## La partager
 
-Tes potes téléchargent BaseStudio sur https://github.com/CloudThis/basestudio (bouton vert **Code** puis **Download ZIP**), puis lancent `INSTALLER.bat`.
+Tes potes téléchargent BaseStudio sur https://github.com/CloudThis/basestudio (bouton vert **Code** puis **Download ZIP**), puis lancent `INSTALLER.bat` (Windows) ou `bash installer.sh` (Linux).
 
 ## Les mises à jour
 
@@ -137,7 +144,7 @@ Choisis une autre base du serveur : BaseStudio liste les tables qui manquent d'u
 - **💾 Sauvegarder maintenant** : un fichier `.sql.gz` (compressé) de toute la base : tables, données, vues, procédures, triggers.
 - **Sauvegarde automatique** : à chaque lancement, chaque jour ou chaque semaine, et le nombre de sauvegardes à garder (les plus vieilles sont supprimées). Elle se fait tant que BaseStudio est ouvert ; si le PC était éteint, elle est faite au lancement suivant.
 - **↩ Restaurer** remet la base comme dans la sauvegarde (BaseStudio sauvegarde d'abord l'état actuel, au cas où). **⬇ Télécharger .sql**, **🗑** supprimer.
-- Les fichiers sont dans `Documents\BaseStudio\Sauvegardes` (bouton **📂 Ouvrir le dossier**), hors du dossier web : personne ne peut les télécharger depuis le navigateur.
+- Les fichiers sont dans `Documents\BaseStudio\Sauvegardes` (bouton **📂 Ouvrir le dossier**), hors du dossier web : personne ne peut les télécharger depuis le navigateur. Sous Linux : `/opt/lampp/basestudio-sauvegardes` (XAMPP) ou `/var/www/basestudio-sauvegardes` (créé par `installer.sh`) ; le bouton affiche le chemin à ouvrir.
 
 ## L'état du serveur (📊 État, menu du haut)
 

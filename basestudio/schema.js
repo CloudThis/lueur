@@ -575,7 +575,7 @@
         const a = document.createElement('a');
         a.href = c.toDataURL('image/png'); a.download = fileName('png');
         document.body.appendChild(a); a.click(); a.remove();
-        toast('Image enregistrée : Téléchargements\\' + fileName('png'), 'success');
+        toast('Image enregistrée : ' + dlPath(fileName('png')), 'success');
       };
       img.onerror = () => toast('Impossible de créer l\'image', 'error');
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(str);

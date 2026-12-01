@@ -207,7 +207,7 @@
     $$('[data-pass]', view).forEach(b => b.onclick = () => {
       const u = users[b.dataset.pass], acc = account(u[0], u[1]), isMe = me === u[0] + '@' + u[1];
       modal('<h3>🔒 Mot de passe de « ' + h(u[0]) + '@' + h(u[1]) + ' »</h3>' +
-        (u[0] === 'root' ? '<div class="alert danger">⚠ Avec XAMPP, phpMyAdmin se connecte en <code>root</code> sans mot de passe. Si tu en mets un, il faudra aussi le changer dans <code>C:\\xampp\\phpMyAdmin\\config.inc.php</code>.</div>' : '') +
+        (u[0] === 'root' ? '<div class="alert danger">⚠ Avec XAMPP, phpMyAdmin se connecte en <code>root</code> sans mot de passe. Si tu en mets un, il faudra aussi le changer dans <code>' + (window.isWindows ? 'C:\\xampp\\phpMyAdmin\\config.inc.php' : '/opt/lampp/phpmyadmin/config.inc.php') + '</code>.</div>' : '') +
         (isMe ? '<div class="alert info">C\'est le compte avec lequel BaseStudio est connecté : à la prochaine connexion, tape le nouveau mot de passe.</div>' : '') +
         '<label class="field"><span>Nouveau mot de passe <em class="muted">(vide = aucun mot de passe)</em></span><div class="field-row" style="gap:6px"><input id="pw-1" type="password" autocomplete="new-password" class="grow">' +
         '<button class="btn small" id="pw-gen" title="Créer un mot de passe solide">🎲</button></div></label>' +

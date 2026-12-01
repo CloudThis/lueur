@@ -24,7 +24,7 @@
   }
 
   async function check(manual) {
-    if (!window.api || !window.api.updateCheck) { if (manual) toast('Les mises à jour automatiques ne marchent que dans la version XAMPP / Edge.', 'error'); return; }
+    if (!window.api || !window.api.updateCheck) { if (manual) toast('Les mises à jour automatiques ne marchent que quand BaseStudio est ouvert depuis Apache (http://localhost/basestudio/).', 'error'); return; }
     if (!manual) {
       try {
         const m = JSON.parse(localStorage.getItem(MEMO) || 'null');
@@ -50,6 +50,8 @@
       ' · tu as la version ' + h(info.current) + '.</p>' +
       (info.notes.length ? '<div class="upd-notes"><b>Nouveautés</b><ul>' + info.notes.map(n => '<li>' + h(n) + '</li>').join('') + '</ul></div>' : '') +
       '<p class="muted small">Tes bases, tes thèmes et tes réglages ne sont pas touchés. L\'ancienne version est gardée dans le dossier <code>_sauvegarde</code>.</p>' +
+      // Linux : Apache n'a parfois pas le droit de remplacer les fichiers de l'appli
+      (info.writable === false ? '<div class="alert danger">⚠ ' + h(info.help) + '\n\nFais-le, puis clique sur « Installer ».</div>' : '') +
       '<div id="upd-out"></div>' +
       '<div class="modal-actions"><button class="btn ghost" data-x>Plus tard</button><button class="btn primary" data-ok>⬆ Installer la mise à jour</button></div>',
       (back, close) => {
