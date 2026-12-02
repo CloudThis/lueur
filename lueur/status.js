@@ -41,21 +41,22 @@
       '<div class="card"><div class="card-head"><h3>⚙ Réglages du serveur</h3></div><div id="st-vars"></div></div></div>';
     const alive = () => state.tab === 'status' && !state.db && document.body.contains(view.firstChild) && $('#st-tiles', view);
 
-    // réglages et tailles : une seule fois
+    // réglages et tailles : une seule fois (si on a déjà quitté l'écran, la case n'existe plus)
+    const fill = (sel, html) => { const el = $(sel, view); if (el) el.innerHTML = html; };
     rows('SHOW GLOBAL VARIABLES').then(v => {
       const m = Object.fromEntries(v);
-      $('#st-vars', view).innerHTML = '<table class="grid st-kv"><tbody>' + VARS.filter(x => x[0] in m).map(([k, label, f]) =>
-        '<tr><td>' + h(label) + '</td><td title="' + h(k) + '"><code>' + h(f === 'size' ? size(m[k]) : m[k] || '—').replace(/,/g, ',<wbr>') + '</code></td></tr>').join('') + '</tbody></table>';
-    }).catch(e => { $('#st-vars', view).innerHTML = '<div class="alert danger">' + h(e.message) + '</div>'; });
+      fill('#st-vars', '<table class="grid st-kv"><tbody>' + VARS.filter(x => x[0] in m).map(([k, label, f]) =>
+        '<tr><td>' + h(label) + '</td><td title="' + h(k) + '"><code>' + h(f === 'size' ? size(m[k]) : m[k] || '—').replace(/,/g, ',<wbr>') + '</code></td></tr>').join('') + '</tbody></table>');
+    }).catch(e => fill('#st-vars', '<div class="alert danger">' + h(e.message) + '</div>'));
     rows('SELECT TABLE_SCHEMA, COUNT(*), SUM(DATA_LENGTH), SUM(INDEX_LENGTH), SUM(TABLE_ROWS) FROM information_schema.TABLES GROUP BY TABLE_SCHEMA ORDER BY SUM(DATA_LENGTH + INDEX_LENGTH) DESC').then(r => {
       const max = Math.max(1, ...r.map(x => Number(x[2]) + Number(x[3])));
-      $('#st-sizes', view).innerHTML = '<div class="st-bars">' + r.map(([db, n, d, i, rws]) => {
+      fill('#st-sizes', '<div class="st-bars">' + r.map(([db, n, d, i, rws]) => {
         const t = Number(d) + Number(i);
         return '<div class="st-bar" title="données ' + size(d) + ' · index ' + size(i) + '"><span class="name">' + h(db) + '</span>' +
           '<span class="track"><i style="width:' + Math.max(1, t / max * 100) + '%;background:' + dbColor(db) + '"></i></span>' +
           '<span class="muted small">' + size(t) + ' · ' + fmtNum(n) + ' tables · ~' + fmtNum(Number(rws) || 0) + ' lignes</span></div>';
-      }).join('') + '</div>';
-    }).catch(e => { $('#st-sizes', view).innerHTML = '<div class="alert danger">' + h(e.message) + '</div>'; });
+      }).join('') + '</div>');
+    }).catch(e => fill('#st-sizes', '<div class="alert danger">' + h(e.message) + '</div>'));
 
     const sleep = $('#st-sleep', view);
     sleep.onchange = tick;

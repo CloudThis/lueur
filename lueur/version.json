@@ -1,13 +1,9 @@
 {
-    "version":  "1.5.0",
+    "version":  "1.6.0",
     "date":  "2026-12-02",
     "notes":  [
-                  "Exporter en JSON, Excel (.xlsx) ou Markdown, sous chaque résultat et dans l\u0027onglet Exporter",
-                  "Plusieurs serveurs connectés en même temps (menu du bouton serveur), connexion gardée après F5",
-                  "Historique des modifications d\u0027une table, avec retour aux anciennes valeurs",
-                  "Événements planifiés (tâches que MySQL lance tout seul)",
-                  "Raccourcis clavier (touche ? pour la liste)",
-                  "Interface en anglais : bouton EN / FR"
+                  "Arborescence de la base ouverte dans un panneau à gauche (tables, colonnes, vues, triggers, procédures, événements)",
+                  "Correction : plus d\u0027erreur en quittant l\u0027écran État avant la fin du chargement"
               ],
     "files":  [
                   {
@@ -68,11 +64,11 @@
                   },
                   {
                       "path":  "i18n.js",
-                      "sha256":  "d58d8ce2df99129a8a9b07cc36fa3b9f056e29436016328f44b62d34aedb1eab"
+                      "sha256":  "a13b8fb45bd3153ddd06e049458f1445154058c61a9bdcf0b5f3358b882eae00"
                   },
                   {
                       "path":  "index.html",
-                      "sha256":  "ee66eba25683bcb24ce571e690e4c5e66fcb4c1bfe938cc5a643ff1db3ca4021"
+                      "sha256":  "418e29a19badb47e5b1a9a0783b73f09533af8683c57f8f3d7039d3c68adc825"
                   },
                   {
                       "path":  "index.php",
@@ -96,7 +92,7 @@
                   },
                   {
                       "path":  "README.md",
-                      "sha256":  "08f1660b5a8d34338fd3e00c1082a5b094d2d5696180fcbb20df1723970e80b9"
+                      "sha256":  "f7804af90333d752680633d5ebc79e178b858103a997839212fdd9684052e376"
                   },
                   {
                       "path":  "relations.js",
@@ -136,15 +132,19 @@
                   },
                   {
                       "path":  "status.js",
-                      "sha256":  "92871303c15537656548039496304ab2d64ff04b84d64cf7c02297559a52a8ad"
+                      "sha256":  "5f2b8f20f4685738239f4c6edb9816415dc117941a26e52f84962bbbef8dc35e"
                   },
                   {
                       "path":  "style.css",
-                      "sha256":  "b10eb685d847dd89194787412b0b4c2d95427c301951548d12c54ee1e0b0592b"
+                      "sha256":  "f718d4498f2431d377ad9ce57cfb9c413cbc03bc2a3c7b4d8d350780d55eb3f3"
                   },
                   {
                       "path":  "theme.js",
                       "sha256":  "2f26d1b3b7d1abd01eafe98267c41ac14a1c7d2e2907d60b5a7069ca589094c8"
+                  },
+                  {
+                      "path":  "tree.js",
+                      "sha256":  "5b60cfd34a0327ac1ed228b3416bc95a7ce0d44ba4d61a92124dd27b2e21931d"
                   },
                   {
                       "path":  "triggers.js",

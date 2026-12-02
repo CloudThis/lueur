@@ -55,6 +55,7 @@ Quand une nouvelle version est publiée, un bouton **⬆ Mise à jour** apparaî
 - **💾 Sauvegardes** et **📊 État du serveur** (menu du haut) : voir plus bas.
 - **Glisser-déposer** : lâche un fichier `.sql` sur la fenêtre pour l'importer dans la base ouverte (ou sur le serveur), ou un `.csv` pour l'importer dans la table ouverte (sinon Lueur te demande laquelle).
 - **⬇ Exporter… en JSON, Excel ou Markdown** : sous chaque résultat de requête, et dans l'onglet Exporter d'une table ou d'une base (une feuille Excel par table, en-tête figé et filtres). « 📋 Copier en Markdown » colle un tableau tout prêt dans un README ou un compte rendu.
+- **🌳 Arborescence de la base** : dès que tu es dans une base, le panneau de gauche montre ses tables (nombre de lignes, ▸ pour les colonnes avec 🔑 / 🔗), ses vues, triggers, procédures et événements. Un clic ouvre une table, double-clic sa structure, le champ du haut filtre tables et colonnes, « « » replie le panneau.
 - **🌐 English / Français** : le bouton **EN / FR** (en haut à droite, et sur l'écran de connexion) passe toute l'interface en anglais. Les données, les noms de bases et de tables et le SQL ne sont jamais traduits.
 - **⌨ Raccourcis clavier** : touche **?** pour la liste. **Alt+1 … 9** onglets, **Alt+H** accueil, **Alt+S** éditeur SQL, **/** chercher, et dans l'éditeur SQL **Ctrl+S** favori, **Alt+N** nouvel onglet.
 - **↩ Annuler** : après une modification ou une suppression de ligne (Parcourir ou formulaire), une barre « ↩ Annuler » reste 20 secondes en bas. Un clic, ou **Ctrl+Z** (hors d'un champ de texte), remet l'ancienne valeur ou la ligne supprimée.
@@ -223,6 +224,7 @@ Du SQL que MySQL lance **tout seul** : une fois à une date précise, ou réguli
 | `history.js` | L'historique des modifications d'une table. |
 | `events.js` | Les événements planifiés (EVENT). |
 | `shortcuts.js` | Les raccourcis clavier. |
+| `tree.js` | L'arborescence de la base ouverte (panneau de gauche). |
 | `i18n.js` | La version anglaise (dictionnaire français ⇒ anglais). |
 
 Tu peux modifier ces fichiers directement dans `C:\xampp\htdocs\lueur\`, puis recharger la page (F5). Pour ajouter un thème prêt, ajoute une entrée dans `PRESETS` au début de `theme.js`. Attention : une mise à jour remplace ces fichiers (ta version est gardée dans `_sauvegarde\`).

@@ -1222,6 +1222,15 @@ identique ⇒ identical
 Graphite ⇒ Graphite
 Sakura ⇒ Sakura
 aucun droit (peut seulement se connecter) ⇒ no privileges (can only log in)
+Filtrer les tables, colonnes… ⇒ Filter tables, columns…
+Ouvrir la base ⇒ Open the database
+Relire la base ⇒ Reload the database
+Replier le panneau ⇒ Collapse the panel
+Afficher l'arborescence de la base ⇒ Show the database tree
+Aucune table ne correspond. ⇒ No table matches.
+Aucune table pour l'instant. ⇒ No table yet.
+Objets ⇒ Objects
+Procédures ⇒ Procedures
 💾 Sauvegardes des bases ⇒ 💾 Database backups
 💾 Sauvegardes de « ⇒ 💾 Backups of «
 lignes (environ) ⇒ rows (approx.)
