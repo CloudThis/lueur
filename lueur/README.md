@@ -54,6 +54,9 @@ Quand une nouvelle version est publiée, un bouton **⬆ Mise à jour** apparaî
 - **✏ Formulaire d'une ligne** (onglet Parcourir) : le crayon au début de chaque ligne ouvre toutes les colonnes l'une sous l'autre (listes pour les ENUM et les clés étrangères). Enregistrer, ‹ › ligne précédente / suivante, ⧉ Dupliquer, 🗑 Supprimer.
 - **💾 Sauvegardes** et **📊 État du serveur** (menu du haut) : voir plus bas.
 - **Glisser-déposer** : lâche un fichier `.sql` sur la fenêtre pour l'importer dans la base ouverte (ou sur le serveur), ou un `.csv` pour l'importer dans la table ouverte (sinon Lueur te demande laquelle).
+- **⬇ Exporter… en JSON, Excel ou Markdown** : sous chaque résultat de requête, et dans l'onglet Exporter d'une table ou d'une base (une feuille Excel par table, en-tête figé et filtres). « 📋 Copier en Markdown » colle un tableau tout prêt dans un README ou un compte rendu.
+- **🌐 English / Français** : le bouton **EN / FR** (en haut à droite, et sur l'écran de connexion) passe toute l'interface en anglais. Les données, les noms de bases et de tables et le SQL ne sont jamais traduits.
+- **⌨ Raccourcis clavier** : touche **?** pour la liste. **Alt+1 … 9** onglets, **Alt+H** accueil, **Alt+S** éditeur SQL, **/** chercher, et dans l'éditeur SQL **Ctrl+S** favori, **Alt+N** nouvel onglet.
 - **↩ Annuler** : après une modification ou une suppression de ligne (Parcourir ou formulaire), une barre « ↩ Annuler » reste 20 secondes en bas. Un clic, ou **Ctrl+Z** (hors d'un champ de texte), remet l'ancienne valeur ou la ligne supprimée.
 - **Garde-fou** : avant d'exécuter un `DELETE` ou un `UPDATE` sans `WHERE`, un `TRUNCATE`, un `DROP` (base, table, vue, colonne), l'éditeur SQL explique ce qui va être effacé et demande de confirmer.
 - **✨ Mettre en forme** (éditeur SQL, ou **Ctrl+Maj+F**) : remet une requête au propre (mots-clés en majuscules, une clause par ligne, sous-requêtes décalées). Seulement la sélection si du texte est sélectionné.
@@ -150,6 +153,25 @@ Choisis une autre base du serveur : Lueur liste les tables qui manquent d'un cô
 
 Actualisé toutes les 3 secondes : depuis quand MySQL tourne, connexions, **requêtes par seconde** (avec une courbe), trafic, requêtes lentes, cache InnoDB. Plus bas : les **requêtes en cours** (bouton ⏹ Arrêter pour en couper une qui bloque), la place prise par chaque base et les réglages importants du serveur.
 
+## Plusieurs serveurs en même temps
+
+Le bouton du serveur (en haut à droite) ouvre un menu : les serveurs connectés (un clic pour passer de l'un à l'autre, sans retaper le mot de passe), **＋ Ajouter un serveur**, et se déconnecter du serveur affiché ou de tous. Pratique pour passer de XAMPP à un serveur distant. Après un F5, Lueur retrouve tout seul les serveurs connectés.
+
+## L'historique des modifications (onglet 🕘 Historique d'une table)
+
+**🕘 Surveiller cette table** : chaque ajout, modification et suppression est noté (date, compte MySQL, valeurs avant / après), même ceux faits ailleurs (phpMyAdmin, ton site…). Lueur crée pour ça la table `_lueur_historique` dans la base et 3 triggers `_lueur_h_…`.
+
+- Filtre par ligne (ou bouton 🕘 dans le formulaire d'une ligne) et par type de changement.
+- **↩ Remettre avant** remet les anciennes valeurs, **↩ Remettre la ligne** recrée une ligne supprimée.
+- Si tu ajoutes des colonnes, clique sur « 🔄 Mettre à jour la surveillance ». La table doit avoir une clé primaire.
+
+## Les événements planifiés (onglet ⏰ Événements d'une base)
+
+Du SQL que MySQL lance **tout seul** : une fois à une date précise, ou régulièrement (toutes les heures, chaque nuit…). Ex : supprimer les logs de plus de 30 jours chaque nuit.
+
+- Si le **planificateur** de MySQL est éteint, un bouton l'allume. Pour qu'il reste allumé après un redémarrage, ajoute `event_scheduler=ON` sous `[mysqld]` dans `my.ini`.
+- Chaque événement : ⏸ pause / ▶ activer, **▶ Lancer** tout de suite, modifier (l'ancien est remis si le nouveau a une erreur), supprimer. Ils sont inclus dans l'export `.sql`.
+
 ## L'apparence (bouton 🎨)
 
 - 9 thèmes prêts : Corail (par défaut), Violet nuit, Jour, Océan, Forêt, Sakura, Terminal, Coucher de soleil, Graphite.
@@ -196,6 +218,12 @@ Actualisé toutes les 3 secondes : depuis quand MySQL tourne, connexions, **requ
 | `undo.js` | La barre « ↩ Annuler ». |
 | `sqlguard.js` | Le garde-fou de l'éditeur SQL. |
 | `sqlformat.js` | La mise en forme du SQL. |
+| `exports.js` | Les exports JSON, Excel (.xlsx) et Markdown. |
+| `servers.js` | Plusieurs serveurs connectés en même temps. |
+| `history.js` | L'historique des modifications d'une table. |
+| `events.js` | Les événements planifiés (EVENT). |
+| `shortcuts.js` | Les raccourcis clavier. |
+| `i18n.js` | La version anglaise (dictionnaire français ⇒ anglais). |
 
 Tu peux modifier ces fichiers directement dans `C:\xampp\htdocs\lueur\`, puis recharger la page (F5). Pour ajouter un thème prêt, ajoute une entrée dans `PRESETS` au début de `theme.js`. Attention : une mise à jour remplace ces fichiers (ta version est gardée dans `_sauvegarde\`).
 

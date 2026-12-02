@@ -11,6 +11,8 @@ Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour **Windows** et 
 - **Requête visuelle** (sans taper de SQL), **graphiques**, onglets et **favoris** SQL, formulaire d'édition d'une ligne
 - **Sauvegardes automatiques**, **comparer deux bases**, **état du serveur** en direct
 - **Glisser-déposer** d'un `.sql` / `.csv`, **↩ Annuler** une modif, **garde-fou** contre les DELETE sans WHERE, **mise en forme** du SQL
+- Exports **JSON / Excel / Markdown**, **plusieurs serveurs** en même temps, **historique des modifications** d'une table, **événements** planifiés, **raccourcis clavier**
+- Interface en **français ou en anglais** (bouton EN / FR) — *English interface available*
 - Thèmes, polices, couleurs, fond d'écran, CSS personnalisé
 
 ## Installer sous Windows

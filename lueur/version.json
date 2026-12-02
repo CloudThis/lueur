@@ -1,22 +1,26 @@
 {
-    "version":  "1.4.0",
+    "version":  "1.5.0",
     "date":  "2026-12-02",
     "notes":  [
-                  "BaseStudio s\u0027appelle maintenant Lueur, avec un nouveau logo",
-                  "L\u0027appli s\u0027installe dans le dossier lueur (adresse http://localhost/lueur/)"
+                  "Exporter en JSON, Excel (.xlsx) ou Markdown, sous chaque résultat et dans l\u0027onglet Exporter",
+                  "Plusieurs serveurs connectés en même temps (menu du bouton serveur), connexion gardée après F5",
+                  "Historique des modifications d\u0027une table, avec retour aux anciennes valeurs",
+                  "Événements planifiés (tâches que MySQL lance tout seul)",
+                  "Raccourcis clavier (touche ? pour la liste)",
+                  "Interface en anglais : bouton EN / FR"
               ],
     "files":  [
                   {
                       "path":  "api.php",
-                      "sha256":  "e0c11b6793d40aac80a666118b4b5da856a069303db76972b30471a728ea4858"
+                      "sha256":  "91f8b514c080a22ee129ceefd68643cb380c45dbdafb617bd27f4d7ff2239a20"
                   },
                   {
                       "path":  "api-web.js",
-                      "sha256":  "5a7376e5a721682ed6f8ca24e0fe62ef71732b83df5b29cf5b7fd91e07418bc3"
+                      "sha256":  "9f8bd00a37e3220ae5b521f3db15eedbdc9b56943b46b654c014611453292542"
                   },
                   {
                       "path":  "app.js",
-                      "sha256":  "74a0e7a0da3914f34f1e433ae749bcefe169ef6df790882e55c40120ac00a283"
+                      "sha256":  "a2226530bdb27d269f8e5bd28feef9b2f7190855ca4829da0ad1b5979c4734aa"
                   },
                   {
                       "path":  "backups.js",
@@ -28,7 +32,7 @@
                   },
                   {
                       "path":  "charts.js",
-                      "sha256":  "989a1b3b4030bdb29afb40aa1a3f4c9b9239e1c808a7709fcb2128b9761d502d"
+                      "sha256":  "cb45cda50a1ca54495e7da7cb1dbb6ecd2c5960ec8280c186840e4c4f7d2c7dc"
                   },
                   {
                       "path":  "compare.js",
@@ -51,8 +55,24 @@
                       "sha256":  "0b9deadbfe06284c74acd1e9e83e082cdb3bb785abc1791aa1587780c278a923"
                   },
                   {
+                      "path":  "events.js",
+                      "sha256":  "493ca0e301e87d0f2264ce8c5737a160f764b26c9c292de614221fc19b2e25ea"
+                  },
+                  {
+                      "path":  "exports.js",
+                      "sha256":  "5744d43fa9656a2a46ecaccb2775f6b0b9238319a8706e213d4d72d9a2c0ee7b"
+                  },
+                  {
+                      "path":  "history.js",
+                      "sha256":  "b341d722a291a0bedcef9bfa36f1fbf772a49c22441bedf024afc9918be3696b"
+                  },
+                  {
+                      "path":  "i18n.js",
+                      "sha256":  "d58d8ce2df99129a8a9b07cc36fa3b9f056e29436016328f44b62d34aedb1eab"
+                  },
+                  {
                       "path":  "index.html",
-                      "sha256":  "85c9e90cd1e172cab78c10a95e6030412ba190f150a3f73ca71ff7ed0133fefd"
+                      "sha256":  "ee66eba25683bcb24ce571e690e4c5e66fcb4c1bfe938cc5a643ff1db3ca4021"
                   },
                   {
                       "path":  "index.php",
@@ -76,7 +96,7 @@
                   },
                   {
                       "path":  "README.md",
-                      "sha256":  "032829e6fa10cf524ab6a7dba8d3497746725f9a1106a2c1b5cb548495583d0a"
+                      "sha256":  "08f1660b5a8d34338fd3e00c1082a5b094d2d5696180fcbb20df1723970e80b9"
                   },
                   {
                       "path":  "relations.js",
@@ -84,7 +104,7 @@
                   },
                   {
                       "path":  "rowform.js",
-                      "sha256":  "4db3827c3f563f92160ebd69b409fc422de7a8a0f1cd6f2722a13d0e68f42f73"
+                      "sha256":  "0664ba2b6416e1a285b7971c169eb428316a162d60de9c33097d59f036bee813"
                   },
                   {
                       "path":  "schema.js",
@@ -93,6 +113,14 @@
                   {
                       "path":  "search.js",
                       "sha256":  "8ef2fc68d6922a6df98b37acc16c94b8a9a87b48aa645892e08a823bbde01418"
+                  },
+                  {
+                      "path":  "servers.js",
+                      "sha256":  "2d5d6079b1fd587485b84b5c28aa8bde2a23ef7cf2c7410a6efdb2abb11f4dbd"
+                  },
+                  {
+                      "path":  "shortcuts.js",
+                      "sha256":  "bec4f3cc755313d4045be260463df0c6657e98a30739d3be491a2233d30c624a"
                   },
                   {
                       "path":  "sqlformat.js",
@@ -112,7 +140,7 @@
                   },
                   {
                       "path":  "style.css",
-                      "sha256":  "40bb63263c53bdbe06ac16a64fc4229688a5e8caeefc5cc0d3ff7fbadcbc3a04"
+                      "sha256":  "b10eb685d847dd89194787412b0b4c2d95427c301951548d12c54ee1e0b0592b"
                   },
                   {
                       "path":  "theme.js",

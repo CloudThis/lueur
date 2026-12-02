@@ -52,7 +52,8 @@
       '<div style="display:flex;gap:6px"><button class="btn small" data-nav="-1"' + (ri ? '' : ' disabled') + ' title="Ligne précédente">‹</button>' +
       '<button class="btn small" data-nav="1"' + (ri < result.rows.length - 1 ? '' : ' disabled') + ' title="Ligne suivante">›</button>' +
       '<button class="btn small" data-dup title="Ajoute une copie de cette ligne (avec les modifications)">⧉ Dupliquer</button>' +
-      '<button class="btn small danger" data-del>🗑 Supprimer</button></div>' +
+      '<button class="btn small danger" data-del>🗑 Supprimer</button>' +
+      (window.RowHistory && pk.length ? '<button class="btn small" data-hist title="Les changements de cette ligne (onglet 🕘 Historique)">🕘</button>' : '') + '</div>' +
       '<div style="display:flex;gap:6px"><button class="btn ghost" data-x>Annuler</button><button class="btn primary" data-ok>💾 Enregistrer</button></div></div>',
       (back, close) => {
         back.firstChild.style.maxWidth = '760px'; back.firstChild.style.width = '94vw';
@@ -99,6 +100,8 @@
           }
         };
         $('[data-x]', back).onclick = close;
+        const hist = $('[data-hist]', back);
+        if (hist) hist.onclick = () => { close(); RowHistory.open(db, table, pk.map(c => r[result.columns.indexOf(c)]).join('|')); };
         $$('[data-nav]', back).forEach(btn => btn.onclick = () => {
           const go2 = () => { close(); edit(b, ri + Number(btn.dataset.nav)); };
           if (!update()) return go2();

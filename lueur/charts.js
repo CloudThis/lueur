@@ -174,6 +174,7 @@
       b.onclick = () => open(r);
       head.appendChild(document.createTextNode(' ')); head.appendChild(b);
     });
+    if (window.Exports) Exports.decorate(out, results);   // bouton « ⬇ Exporter… » (exports.js)
   }
 
   window.Charts = { open, decorate };

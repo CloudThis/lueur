@@ -54,7 +54,8 @@ window.toast = toast;
 
 // État de l'appli (ce qui est sélectionné, etc.)
 const state = {
-  server: null,          // infos du serveur connecté
+  server: null,          // infos du serveur affiché
+  servers: [],           // tous les serveurs connectés (voir servers.js)
   dbs: [],               // liste des bases
   tables: {},            // tables par base : { maBase: [{name, type}] }
   open: new Set(),       // bases dépliées dans l'arbre
@@ -271,7 +272,7 @@ function gridHtml(result, opts = {}) {
       return '<td class="' + (num ? 'num' : '') + (opts.editable ? ' editable' : '') + '" data-c="' + ci + '" title="' + h(String(v).slice(0, 500)) + '">' + h(String(v).slice(0, 200)) + '</td>';
     }).join('') + '</tr>').join('');
 
-  return '<div class="grid-wrap' + (opts.tall ? ' tall' : '') + '"><table class="grid"><thead><tr>' + head + '</tr></thead><tbody>' +
+  return '<div class="grid-wrap' + (opts.tall ? ' tall' : '') + '"><table class="grid" translate="no"><thead><tr>' + head + '</tr></thead><tbody>' +
     (body || '<tr><td colspan="' + (result.columns.length + 1) + '" class="muted" style="text-align:center">Aucune ligne</td></tr>') +
     '</tbody></table></div>' +
     (result.rows.length > max ? '<p class="muted small">Seules les ' + max + ' premières lignes sont affichées.</p>' : '');
@@ -330,22 +331,43 @@ async function connect(cfg) {
     return;
   }
 
-  if ($('#lg-remember').checked) {
-    const list = savedServers().filter(s => !(s.host === cfg.host && String(s.port) === String(cfg.port) && s.user === cfg.user));
-    list.unshift({ host: cfg.host, port: cfg.port, user: cfg.user, noPassword: !cfg.password });   // jamais le mot de passe
-    localStorage.setItem('bs.servers', JSON.stringify(list.slice(0, 8)));
-  }
+  if ($('#lg-remember').checked) rememberServer(cfg);
   $('#lg-pass').value = '';
-  state.server = Object.assign({}, cfg, res.data);
-  $('#server-chip').textContent = cfg.user + '@' + cfg.host + ' · ' + res.data.version;
+  await enterServer({ id: res.data.id, host: cfg.host, port: cfg.port, user: cfg.user, version: res.data.version }, res.data.servers);
+}
+
+// garde le serveur dans la liste de l'écran de connexion (jamais le mot de passe)
+function rememberServer(cfg) {
+  const list = savedServers().filter(s => !(s.host === cfg.host && String(s.port) === String(cfg.port) && s.user === cfg.user));
+  list.unshift({ host: cfg.host, port: cfg.port, user: cfg.user, noPassword: !cfg.password });
+  localStorage.setItem('bs.servers', JSON.stringify(list.slice(0, 8)));
+}
+
+// affiche un serveur connecté (après la connexion, ou en changeant de serveur)
+async function enterServer(srv, list) {
+  if (list) state.servers = list;
+  if (!state.servers.some(x => x.id === srv.id)) state.servers.push(srv);
+  window.currentServer = srv.id;
+  state.server = { id: srv.id, host: srv.host, port: srv.port, user: srv.user, version: srv.version };
+  Object.assign(state, { dbs: [], tables: {}, db: null, table: null });
+  state.open.clear();
+  if (window.SqlComplete) SqlComplete.clear();
+  palObjectsAt = 0;
+  // le nombre de serveurs devant : le texte peut être coupé sur un petit écran
+  $('#server-chip').textContent = (state.servers.length > 1 ? state.servers.length + ' serveurs · ' : '') + srv.user + '@' + srv.host + ' · ' + srv.version + ' ▾';
   $('#login-screen').hidden = true;
   $('#app').hidden = false;
   await loadTree();
   go(null, null, 'home');
 }
 
-async function disconnect() {
-  await window.api.disconnect();
+// déconnecte le serveur affiché (all = tous) ; s'il en reste un autre, on passe dessus
+async function disconnect(all) {
+  const res = await window.api.disconnect(all === true ? '' : window.currentServer);
+  const left = all === true || !res.ok || !Array.isArray(res.data) ? [] : res.data;
+  state.servers = left;
+  if (left.length) { toast('Déconnecté de ' + state.server.user + '@' + state.server.host, 'success'); return enterServer(left[0]); }
+  window.currentServer = '';
   Object.assign(state, { server: null, dbs: [], tables: {}, db: null, table: null });
   state.open.clear();
   $('#app').hidden = true;
@@ -409,8 +431,8 @@ function render() {
   let bc = '';
   if (lvl !== 'server') {
     bc = '<span class="chip" data-go="server">🖥️ Serveur</span><span class="sep">›</span>' +
-      '<span class="chip' + (!state.table ? ' last' : '') + '" data-go="db" style="--c:' + dbColor(state.db) + '"><i class="dot"></i>' + h(state.db) + '</span>';
-    if (state.table) bc += '<span class="sep">›</span><span class="chip last">' + (tableType() === 'VIEW' ? '👁 ' : '▦ ') + h(state.table) + '</span>';
+      '<span class="chip' + (!state.table ? ' last' : '') + '" translate="no" data-go="db" style="--c:' + dbColor(state.db) + '"><i class="dot"></i>' + h(state.db) + '</span>';
+    if (state.table) bc += '<span class="sep">›</span><span class="chip last" translate="no">' + (tableType() === 'VIEW' ? '👁 ' : '▦ ') + h(state.table) + '</span>';
   }
   $('#breadcrumb').innerHTML = bc;
 
@@ -425,7 +447,7 @@ function render() {
     if (extra) { ico = extra[0]; title = extra[1]; }
   } else if (lvl === 'db') { title = state.db; ico = initial(state.db); }
   else { title = state.table; ico = tableType() === 'VIEW' ? '👁' : '▦'; }
-  $('#page-title').innerHTML = '<span class="title-ico">' + ico + '</span><span>' + h(title) + '</span>';
+  $('#page-title').innerHTML = '<span class="title-ico">' + ico + '</span><span' + (lvl === 'server' ? '' : ' translate="no"') + '>' + h(title) + '</span>';
   $('#top-actions').innerHTML = '<button class="btn small" data-action="reload-view">⟳ Actualiser</button>';
 
   // onglets (pour une base ou une table)
@@ -461,7 +483,7 @@ VIEWS['server:home'] = async view => {
   const tile = (r, small) =>
     '<div class="tile' + (small ? ' small' : '') + '" data-open-db="' + h(r[0]) + '" style="--c:' + dbColor(r[0]) + '" title="' + h(r[1]) + '">' +
     '<div class="tile-ico">' + initial(r[0]) + '</div>' +
-    '<div class="tile-name">' + h(r[0]) + '</div>' +
+    '<div class="tile-name" translate="no">' + h(r[0]) + '</div>' +
     '<div class="tile-meta">' + r[2] + ' table' + (r[2] > 1 ? 's' : '') + ' · ' + fmtBytes(r[3]) + '</div>' +
     '<button class="icon-btn tile-del" data-drop-db="' + h(r[0]) + '" title="Supprimer la base">🗑</button></div>';
 
@@ -543,7 +565,7 @@ VIEWS['db:tables'] = async view => {
     (list.length ? '' : '<div class="alert info">Cette base est vide. Crée ta première table 👇</div>') +
     '<div class="tiles tables" style="--c:' + color + '">' +
     list.map(r => '<div class="tcard" data-open-t="' + h(r[0]) + '">' +
-      '<div class="tcard-top"><span class="tcard-ico">' + (r[1] === 'VIEW' ? '👁' : '▦') + '</span><span class="tcard-name">' + h(r[0]) + '</span></div>' +
+      '<div class="tcard-top"><span class="tcard-ico">' + (r[1] === 'VIEW' ? '👁' : '▦') + '</span><span class="tcard-name" translate="no">' + h(r[0]) + '</span></div>' +
       '<div class="tcard-meta">' + (r[3] === null ? '—' : fmtNum(r[3])) + ' ligne(s) · ' + (r[4] === null ? '—' : fmtBytes(r[4])) +
       (r[1] === 'VIEW' ? ' · vue' : r[2] ? ' · ' + h(r[2]) : '') + '</div>' +
       '<div class="tcard-actions"><button class="btn small" data-t-struct="' + h(r[0]) + '">Structure</button>' +
@@ -1310,6 +1332,9 @@ function drawPalette(keepScroll) {
 // ---------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   renderSavedServers();
+  window.api.servers().then(res => {
+    if (res.ok && res.data && res.data.length && !state.server) enterServer(res.data[0], res.data);
+  });
   // on pré-remplit avec le dernier serveur utilisé
   const last = savedServers()[0];
   if (last) fillLogin(last);

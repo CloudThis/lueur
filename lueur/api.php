@@ -29,7 +29,8 @@ const KEY_COOKIE = 'LUEUR_K';
 function session_key($create = false) {
     global $cookiePath;
     $k = isset($_COOKIE[KEY_COOKIE]) ? base64_decode($_COOKIE[KEY_COOKIE], true) : false;
-    if ($k !== false && strlen($k) === 32 && !$create) return $k;
+    // une seule clé pour tous les serveurs connectés : on la réutilise si elle existe déjà
+    if ($k !== false && strlen($k) === 32) return $k;
     if (!$create) return null;
     $k = random_bytes(32);
     setcookie(KEY_COOKIE, base64_encode($k), ['path' => $cookiePath, 'httponly' => true, 'samesite' => 'Strict']);
@@ -51,7 +52,7 @@ function unseal($b64) {
 }
 function forget_login() {
     global $cookiePath;
-    unset($_SESSION['cfg']);
+    unset($_SESSION['cfg'], $_SESSION['servers']);
     setcookie(KEY_COOKIE, '', ['expires' => 1, 'path' => $cookiePath, 'httponly' => true, 'samesite' => 'Strict']);
 }
 mysqli_report(MYSQLI_REPORT_OFF);   // on gère les erreurs nous-mêmes
@@ -67,10 +68,20 @@ function reply($data) { echo json_encode(['ok' => true, 'data' => $data], JSON_I
 function fail($msg, $code = '') { echo json_encode(['ok' => false, 'error' => $msg, 'code' => $code], JSON_INVALID_UTF8_SUBSTITUTE); exit; }
 
 // Ouvre la connexion avec les infos gardées en session
+// Plusieurs serveurs peuvent être connectés en même temps : $_SESSION['servers'][id].
+// L'interface envoie l'id du serveur affiché avec chaque demande ("server").
+function server_id($cfg) { return substr(sha1(strtolower($cfg['host']) . ':' . $cfg['port'] . ':' . $cfg['user']), 0, 12); }
+function servers_list() {
+    $out = [];
+    foreach ($_SESSION['servers'] ?? [] as $id => $s) $out[] = ['id' => $id, 'host' => $s['host'], 'port' => $s['port'], 'user' => $s['user'], 'version' => $s['version'] ?? ''];
+    return $out;
+}
 function db() {
     static $c = null;
     if ($c) return $c;
-    $cfg = $_SESSION['cfg'] ?? null;
+    $all = $_SESSION['servers'] ?? [];
+    $id = (string)($GLOBALS['in']['server'] ?? '');
+    $cfg = $all[$id] ?? ($id === '' && count($all) === 1 ? reset($all) : null);
     // ancienne session (mot de passe en clair) ou clé perdue : on redemande la connexion
     $pw = is_array($cfg) && isset($cfg['pass']) && !isset($cfg['password']) ? unseal($cfg['pass']) : null;
     if ($pw === null) { forget_login(); fail("Pas connecté au serveur MySQL (reconnecte-toi).", 'NOT_CONNECTED'); }
@@ -231,6 +242,14 @@ function dump_db($c, $db, $only, $withData) {
                 $trg[] = preg_replace('/\sDEFINER=`[^`]*`@`[^`]*`/', '', $cr[0][2]) . " //";
                 $trg[] = "";
             }
+        }
+        // Événements planifiés (CREATE EVENT)
+        foreach (rows_of($c, 'SHOW EVENTS') as $r) {
+            $cr = rows_of($c, 'SHOW CREATE EVENT ' . esc_id($r[1]));
+            if (empty($cr[0][3])) continue;
+            $trg[] = "DROP EVENT IF EXISTS " . esc_id($r[1]) . " //";
+            $trg[] = preg_replace('/\sDEFINER=`[^`]*`@`[^`]*`/', '', $cr[0][3]) . " //";
+            $trg[] = "";
         }
     }
     // Triggers (écrits avec DELIMITER, comme phpMyAdmin)
@@ -410,17 +429,35 @@ try {
         case 'connect': {
             $cfg = $in['cfg'] ?? [];
             $c = open_conn($cfg);
-            session_regenerate_id(true);   // nouvelle session, l'ancien fichier est effacé
-            $_SESSION['cfg'] = ['host' => (string)($cfg['host'] ?? 'localhost'), 'port' => (int)($cfg['port'] ?? 3306),
-                                'user' => (string)($cfg['user'] ?? 'root'), 'pass' => seal($cfg['password'] ?? '')];
+            session_regenerate_id(true);   // nouvel identifiant de session (les serveurs déjà connectés restent)
+            $one = ['host' => (string)($cfg['host'] ?? 'localhost'), 'port' => (int)($cfg['port'] ?? 3306),
+                    'user' => (string)($cfg['user'] ?? 'root'), 'pass' => seal($cfg['password'] ?? '')];
             $r = rows_of($c, 'SELECT VERSION(), CURRENT_USER()');
-            reply(['version' => $r[0][0], 'user' => $r[0][1]]);
+            $one['version'] = $r[0][0];
+            $id = server_id($one);
+            $_SESSION['servers'] = ($_SESSION['servers'] ?? []);
+            $_SESSION['servers'][$id] = $one;
+            reply(['id' => $id, 'version' => $r[0][0], 'user' => $r[0][1], 'servers' => servers_list()]);
         }
 
-        case 'disconnect':
-            forget_login();
-            session_destroy();
-            reply(true);
+        // les serveurs encore connectés dans cette session (après un F5, l'interface les retrouve)
+        case 'servers': {
+            $list = [];
+            foreach (servers_list() as $s) {
+                $cfg = $_SESSION['servers'][$s['id']];
+                if (unseal($cfg['pass']) !== null) $list[] = $s;   // clé perdue (navigateur fermé) : on l'oublie
+                else unset($_SESSION['servers'][$s['id']]);
+            }
+            reply($list);
+        }
+
+        // déconnecte UN serveur ("server"), ou tous s'il n'en reste plus
+        case 'disconnect': {
+            $id = (string)($in['server'] ?? '');
+            if ($id !== '' && isset($_SESSION['servers'][$id])) unset($_SESSION['servers'][$id]);
+            if ($id === '' || empty($_SESSION['servers'])) { forget_login(); session_destroy(); reply([]); }
+            reply(servers_list());
+        }
 
         case 'query': {
             $c = db();

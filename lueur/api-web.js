@@ -12,7 +12,8 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify(Object.assign({ action }, data))
+        // server : le serveur affiché (plusieurs peuvent être connectés, voir servers.js)
+        body: JSON.stringify(Object.assign({ action, server: window.currentServer || '' }, data))
       });
       const text = await res.text();
       try { return JSON.parse(text); }
@@ -174,7 +175,8 @@
 
   window.api = {
     connect: cfg => call('connect', { cfg }),
-    disconnect: () => call('disconnect'),
+    disconnect: server => call('disconnect', { server: server || '' }),
+    servers: () => call('servers'),
     query: (sql, params, database) => call('query', { sql, params: params || [], database: database || null }),
 
     exportDb: async (database, table, withData) => {
