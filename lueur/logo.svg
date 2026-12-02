@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="halo" cx="188" cy="76" r="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAC775" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#FAC775" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="corps" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E400A"/>
+      <stop offset=".55" stop-color="#9A5C0F"/>
+      <stop offset="1" stop-color="#6E400A"/>
+    </linearGradient>
+  </defs>
+  <!-- fond -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#3A2003"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#halo)"/>
+  <!-- la base de données (cylindre) -->
+  <path d="M52 92 V176 A56 21 0 0 0 164 176 V92 Z" fill="url(#corps)"/>
+  <path d="M52 134 A56 21 0 0 0 164 134" fill="none" stroke="#3A2003" stroke-width="7"/>
+  <ellipse cx="108" cy="92" rx="56" ry="21" fill="#D08A1E"/>
+  <ellipse cx="108" cy="92" rx="38" ry="12" fill="#EFA83A"/>
+  <!-- la lueur -->
+  <path d="M188 32 L198 66 L232 76 L198 86 L188 120 L178 86 L144 76 L178 66 Z" fill="#FCD58E"/>
+  <path d="M214 120 L218 133 L231 137 L218 141 L214 154 L210 141 L197 137 L210 133 Z" fill="#FCD58E" opacity=".75"/>
+</svg>

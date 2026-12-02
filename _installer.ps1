@@ -1,14 +1,14 @@
 ﻿# =====================================================================
-#  BaseStudio - installation sur un nouveau PC
+#  Lueur - installation sur un nouveau PC
 #  1. Trouve XAMPP
-#  2. Copie l'appli dans xampp\htdocs\basestudio
-#  3. Crée le raccourci BaseStudio (Bureau + menu Démarrer)
+#  2. Copie l'appli dans xampp\htdocs\lueur
+#  3. Crée le raccourci Lueur (Bureau + menu Démarrer)
 #  Aucune donnée n'est copiée : chacun a ses propres bases MySQL
 #  et ses propres réglages (thèmes, serveurs, historique).
 # =====================================================================
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$src  = Join-Path $here 'basestudio'
+$src  = Join-Path $here 'lueur'
 
 function Stop-Install($msg) {
     Write-Host ''
@@ -19,11 +19,11 @@ function Stop-Install($msg) {
 }
 
 Write-Host ''
-Write-Host '  ===  Installation de BaseStudio  ===' -ForegroundColor Magenta
+Write-Host '  ===  Installation de Lueur  ===' -ForegroundColor Magenta
 Write-Host ''
 
 if (-not (Test-Path (Join-Path $src 'index.html'))) {
-    Stop-Install "Le dossier 'basestudio' est introuvable. Dézippe tout le ZIP avant de lancer INSTALLER.bat."
+    Stop-Install "Le dossier 'lueur' est introuvable. Dézippe tout le ZIP avant de lancer INSTALLER.bat."
 }
 
 # --- 1. Trouver XAMPP ------------------------------------------------
@@ -45,9 +45,9 @@ if (-not $xampp) {
 Write-Host "  XAMPP trouvé : $xampp" -ForegroundColor Green
 
 # --- 2. Copier l'appli -----------------------------------------------
-$dest = Join-Path $xampp 'htdocs\basestudio'
+$dest = Join-Path $xampp 'htdocs\lueur'
 if (Test-Path $dest) {
-    Write-Host '  BaseStudio est déjà installé : mise à jour des fichiers (tes bases ne sont pas touchées).'
+    Write-Host '  Lueur est déjà installé : mise à jour des fichiers (tes bases ne sont pas touchées).'
 }
 New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Copy-Item -Path (Join-Path $src '*') -Destination $dest -Recurse -Force
@@ -61,30 +61,30 @@ foreach ($p in @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe
 }
 if (-not $edge) { Stop-Install 'Microsoft Edge est introuvable sur ce PC.' }
 
-$url  = 'http://localhost/basestudio/'
-$icon = Join-Path $dest 'basestudio.ico'
+$url  = 'http://localhost/lueur/'
+$icon = Join-Path $dest 'lueur.ico'
 $shell = New-Object -ComObject WScript.Shell
 $places = @(
     [Environment]::GetFolderPath('Desktop'),
     [Environment]::GetFolderPath('Programs')
 )
 foreach ($dir in $places) {
-    $lnk = $shell.CreateShortcut((Join-Path $dir 'BaseStudio.lnk'))
+    $lnk = $shell.CreateShortcut((Join-Path $dir 'Lueur.lnk'))
     $lnk.TargetPath   = $edge
     $lnk.Arguments    = "--app=$url"
     $lnk.IconLocation = "$icon,0"
-    $lnk.Description  = 'BaseStudio - gestionnaire MySQL'
+    $lnk.Description  = 'Lueur - gestionnaire MySQL'
     $lnk.WorkingDirectory = Split-Path $edge
     $lnk.Save()
 }
-Write-Host '  Raccourci BaseStudio créé sur le Bureau et dans le menu Démarrer.' -ForegroundColor Green
+Write-Host '  Raccourci Lueur créé sur le Bureau et dans le menu Démarrer.' -ForegroundColor Green
 
 # --- Fin -------------------------------------------------------------
 Write-Host ''
 Write-Host '  C''est installé !' -ForegroundColor Magenta
 Write-Host '  1. Ouvre le panneau XAMPP et clique sur Start pour Apache et MySQL.'
-Write-Host '  2. Double-clique sur le raccourci BaseStudio du Bureau.'
+Write-Host '  2. Double-clique sur le raccourci Lueur du Bureau.'
 Write-Host '  3. Clique sur Se connecter (localhost / 3306 / root / mot de passe vide).'
 Write-Host ''
-$open = Read-Host '  Ouvrir BaseStudio maintenant ? (O/N)'
+$open = Read-Host '  Ouvrir Lueur maintenant ? (O/N)'
 if ($open -match '^[oOyY]') { Start-Process $edge "--app=$url" }

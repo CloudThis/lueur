@@ -1,0 +1,142 @@
+{
+    "version":  "1.4.0",
+    "date":  "2026-12-02",
+    "notes":  [
+                  "BaseStudio s\u0027appelle maintenant Lueur, avec un nouveau logo",
+                  "L\u0027appli s\u0027installe dans le dossier lueur (adresse http://localhost/lueur/)"
+              ],
+    "files":  [
+                  {
+                      "path":  "api.php",
+                      "sha256":  "e0c11b6793d40aac80a666118b4b5da856a069303db76972b30471a728ea4858"
+                  },
+                  {
+                      "path":  "api-web.js",
+                      "sha256":  "5a7376e5a721682ed6f8ca24e0fe62ef71732b83df5b29cf5b7fd91e07418bc3"
+                  },
+                  {
+                      "path":  "app.js",
+                      "sha256":  "74a0e7a0da3914f34f1e433ae749bcefe169ef6df790882e55c40120ac00a283"
+                  },
+                  {
+                      "path":  "backups.js",
+                      "sha256":  "0d73151d5068e6f34992f4fcb9ae4dc92be5aa5bc737eb217418a47cc228cded"
+                  },
+                  {
+                      "path":  "builder.js",
+                      "sha256":  "79bad9961f31f4b47e79ad7cac97b2adce300b283cf58b7affec0a2fb7b7707e"
+                  },
+                  {
+                      "path":  "charts.js",
+                      "sha256":  "989a1b3b4030bdb29afb40aa1a3f4c9b9239e1c808a7709fcb2128b9761d502d"
+                  },
+                  {
+                      "path":  "compare.js",
+                      "sha256":  "e83205e64f32b2d7d99082d86cd2f7befc2e0c49052bb57684e3d8687821b8b9"
+                  },
+                  {
+                      "path":  "complete.js",
+                      "sha256":  "04fb4c46d1e3327dacdc56427033e0c39e41d9eb6d2bf2177992cb7c9b997cbd"
+                  },
+                  {
+                      "path":  "csv.js",
+                      "sha256":  "af5aac550c7eeb7b3e892a97ec176ed04b62b1624b107cf72441a1486e69ef2f"
+                  },
+                  {
+                      "path":  "dictionary.js",
+                      "sha256":  "1f68433377ccb43ba44dd1fdb0af5576989e873e7255e7561dfa135878bb96a2"
+                  },
+                  {
+                      "path":  "dropfile.js",
+                      "sha256":  "0b9deadbfe06284c74acd1e9e83e082cdb3bb785abc1791aa1587780c278a923"
+                  },
+                  {
+                      "path":  "index.html",
+                      "sha256":  "85c9e90cd1e172cab78c10a95e6030412ba190f150a3f73ca71ff7ed0133fefd"
+                  },
+                  {
+                      "path":  "index.php",
+                      "sha256":  "6b379e723fd709a3705500f40ee55e81da15b0a506807eda154d66f20a4c38a0"
+                  },
+                  {
+                      "path":  "logo.png",
+                      "sha256":  "68e22792313bf723aedf235404b14d2b8e2fba43b95b07ea3078e84001e46bff"
+                  },
+                  {
+                      "path":  "logo.svg",
+                      "sha256":  "529ad256d6d4eee8634492962fc2c978651918176167745989850a73018f718b"
+                  },
+                  {
+                      "path":  "lueur.ico",
+                      "sha256":  "18fa8815d1ae3cdb29994d845ae23efdd456ba36c4151f78e31134d9d80a84e5"
+                  },
+                  {
+                      "path":  "procedures.js",
+                      "sha256":  "f65a1522d1ae28498e47fde7475f3c630aae40345089c6cde114f6c93e250311"
+                  },
+                  {
+                      "path":  "README.md",
+                      "sha256":  "032829e6fa10cf524ab6a7dba8d3497746725f9a1106a2c1b5cb548495583d0a"
+                  },
+                  {
+                      "path":  "relations.js",
+                      "sha256":  "739f4fa10ff6edc7b7871b1e176154854e35b300c741769b5c3902d67517f9e4"
+                  },
+                  {
+                      "path":  "rowform.js",
+                      "sha256":  "4db3827c3f563f92160ebd69b409fc422de7a8a0f1cd6f2722a13d0e68f42f73"
+                  },
+                  {
+                      "path":  "schema.js",
+                      "sha256":  "d8a717a497cebc578898fa4f1adbb12abed469b6f964c8f1938aa1312815849b"
+                  },
+                  {
+                      "path":  "search.js",
+                      "sha256":  "8ef2fc68d6922a6df98b37acc16c94b8a9a87b48aa645892e08a823bbde01418"
+                  },
+                  {
+                      "path":  "sqlformat.js",
+                      "sha256":  "71bf8ba424ba5f252525d7ad547b5ecb2e334e7b8e64bdb706da7a3d6e4ee873"
+                  },
+                  {
+                      "path":  "sqlguard.js",
+                      "sha256":  "2c606384103a1f211f59ba1df29d42f22a6f0ffa98ea11d9c2c91131607015a4"
+                  },
+                  {
+                      "path":  "sqltabs.js",
+                      "sha256":  "644044bf5646f89f1eaf792b7cd36d4b90ebb213f6cbef97e6217a2165674965"
+                  },
+                  {
+                      "path":  "status.js",
+                      "sha256":  "92871303c15537656548039496304ab2d64ff04b84d64cf7c02297559a52a8ad"
+                  },
+                  {
+                      "path":  "style.css",
+                      "sha256":  "40bb63263c53bdbe06ac16a64fc4229688a5e8caeefc5cc0d3ff7fbadcbc3a04"
+                  },
+                  {
+                      "path":  "theme.js",
+                      "sha256":  "2f26d1b3b7d1abd01eafe98267c41ac14a1c7d2e2907d60b5a7069ca589094c8"
+                  },
+                  {
+                      "path":  "triggers.js",
+                      "sha256":  "fc828e1b7a7bae834a8b5f449335d9c48c601035c4e313e3e6793efc53e82db1"
+                  },
+                  {
+                      "path":  "undo.js",
+                      "sha256":  "46f1017f773ec5667c84cd72a08f7277271b2823eb816c0ab62c69d2b559b85f"
+                  },
+                  {
+                      "path":  "update.js",
+                      "sha256":  "4251c2e3dfdde68d65ef010a1d10e729a430b41dfe3bdcc94914dd4ebc72e9d4"
+                  },
+                  {
+                      "path":  "users.js",
+                      "sha256":  "4eed8d62c0683df68fbea9c3cc87854d71d31ab508b5681287cf18e99799eccb"
+                  },
+                  {
+                      "path":  "views.js",
+                      "sha256":  "41f7b63022041abd959fd6bd43dda80f74385aaf74a143bb5d227ed536261163"
+                  }
+              ]
+}
