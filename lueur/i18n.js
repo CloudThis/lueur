@@ -1230,6 +1230,9 @@ Afficher l'arborescence de la base ⇒ Show the database tree
 Aucune table ne correspond. ⇒ No table matches.
 Aucune table pour l'instant. ⇒ No table yet.
 Objets ⇒ Objects
+⬇ Installer l'appli ⇒ ⬇ Install the app
+Installer Lueur comme appli Edge : icône nette dans la barre des tâches, raccourci sur le Bureau ⇒ Install Lueur as an Edge app: sharp taskbar icon, desktop shortcut
+Lueur est installé : épingle la nouvelle appli à la barre des tâches et supprime l'ancien raccourci ⇒ Lueur is installed: pin the new app to the taskbar and remove the old shortcut
 Procédures ⇒ Procedures
 💾 Sauvegardes des bases ⇒ 💾 Database backups
 💾 Sauvegardes de « ⇒ 💾 Backups of «

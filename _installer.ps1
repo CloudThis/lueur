@@ -86,5 +86,9 @@ Write-Host '  1. Ouvre le panneau XAMPP et clique sur Start pour Apache et MySQL
 Write-Host '  2. Double-clique sur le raccourci Lueur du Bureau.'
 Write-Host '  3. Clique sur Se connecter (localhost / 3306 / root / mot de passe vide).'
 Write-Host ''
+Write-Host '  Conseil : pour une icône bien nette dans la barre des tâches, installe Lueur comme' -ForegroundColor Yellow
+Write-Host '  une appli Edge : ouvre Edge sur http://localhost/lueur/ puis menu … > Applications >' -ForegroundColor Yellow
+Write-Host '  Installer Lueur, et épingle cette appli à la place du raccourci.' -ForegroundColor Yellow
+Write-Host ''
 $open = Read-Host '  Ouvrir Lueur maintenant ? (O/N)'
 if ($open -match '^[oOyY]') { Start-Process $edge "--app=$url" }

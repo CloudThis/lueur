@@ -6,7 +6,9 @@
         content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: file:; script-src 'self'">
   <title>Lueur</title>
   <!-- icône multi-tailles : Edge prend l'image dessinée pour la bonne taille (nette dans la barre des tâches) -->
-  <link rel="icon" href="lueur.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+  <!-- manifest : permet d'installer Lueur comme une vraie appli Edge (icône nette dans la barre des tâches) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="lueur.ico" sizes="16x16 20x20 24x24 30x30 32x32 36x36 40x40 48x48 60x60 64x64 72x72 80x80 96x96 128x128 256x256">
   <link rel="stylesheet" href="style.css">
   <style id="custom-css"></style>
 </head>
@@ -177,6 +179,7 @@
   <script src="history.js"></script>
   <script src="shortcuts.js"></script>
   <script src="tree.js"></script>
+  <script src="installapp.js"></script>
   <script src="update.js"></script>
 </body>
 </html>

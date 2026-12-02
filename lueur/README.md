@@ -10,6 +10,8 @@ Ton gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin), avec une apparence
 
 L'appli s'ouvre dans sa propre fenêtre Edge, sans rien installer d'autre que XAMPP.
 
+**Conseillé : l'installer comme appli Edge.** Ouvre Edge sur http://localhost/lueur/, menu **…** > **Applications** > **Installer Lueur**, puis épingle cette appli à la barre des tâches (et désépingle l'ancien raccourci). Son icône est nette : une simple fenêtre Edge « --app » étire l'icône de 16 px de la page, alors que l'appli installée utilise les grandes icônes du `manifest.json`. Ta connexion, tes thèmes et tes favoris sont gardés (même adresse).
+
 ### Où sont les fichiers
 
 - **L'appli** : `C:\xampp\htdocs\lueur\`. `api.php` parle à MySQL, le reste c'est l'interface.

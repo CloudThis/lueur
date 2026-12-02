@@ -25,6 +25,8 @@ Un gestionnaire de bases MySQL / MariaDB (comme phpMyAdmin) pour **Windows** et 
 
 **Lancer** : dans le panneau XAMPP, **Start** pour **Apache** et **MySQL**, puis double-clic sur le raccourci **Lueur** et **Se connecter** (`localhost` / `3306` / `root` / mot de passe vide).
 
+**Icône nette dans la barre des tâches (conseillé)** : ouvre Edge sur http://localhost/lueur/, puis menu **…** > **Applications** > **Installer Lueur**, et épingle cette appli à la place du raccourci.
+
 ## Installer sous Linux
 
 Il faut l'un des deux :

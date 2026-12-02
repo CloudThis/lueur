@@ -1,8 +1,9 @@
 {
-    "version":  "1.6.1",
+    "version":  "1.6.2",
     "date":  "2026-12-02",
     "notes":  [
-                  "Icône nette dans la barre des tâches et l\u0027onglet (logo dessiné exprès pour les petites tailles)"
+                  "Icône nette dans la barre des tâches : bouton « Installer l\u0027appli » pour installer Lueur comme une vraie appli Edge",
+                  "Icônes refaites pour toutes les échelles d\u0027écran (100 % à 200 %)"
               ],
     "files":  [
                   {
@@ -16,6 +17,14 @@
                   {
                       "path":  "app.js",
                       "sha256":  "a2226530bdb27d269f8e5bd28feef9b2f7190855ca4829da0ad1b5979c4734aa"
+                  },
+                  {
+                      "path":  "appli-192.png",
+                      "sha256":  "1ee610585cd49fecb3f7ecbf001797213952b90f74d72f5f6c12b276430d1b35"
+                  },
+                  {
+                      "path":  "appli-512.png",
+                      "sha256":  "3bc7ebc90eb5256183937d672bc412e35c99ba777f824a82b9e3eec9443e9c59"
                   },
                   {
                       "path":  "backups.js",
@@ -63,15 +72,19 @@
                   },
                   {
                       "path":  "i18n.js",
-                      "sha256":  "a13b8fb45bd3153ddd06e049458f1445154058c61a9bdcf0b5f3358b882eae00"
+                      "sha256":  "f2da118c7d9367b519d8c185de3a4b9d111e4c178c70820a610223d9afb0ff93"
                   },
                   {
                       "path":  "index.html",
-                      "sha256":  "03dd48f4d0e6dce6b14daf21c4747fa0cecfd99a9af1690dc91ec1110267dcd7"
+                      "sha256":  "ba8ff79308101eac319684d0c1f6576f79a210fcb49dc6b0c43acaed7c5f8c4f"
                   },
                   {
                       "path":  "index.php",
                       "sha256":  "6b379e723fd709a3705500f40ee55e81da15b0a506807eda154d66f20a4c38a0"
+                  },
+                  {
+                      "path":  "installapp.js",
+                      "sha256":  "89623f949eae9436938632a0567012666ab9b0a27d095eda5182ffb6a19549a3"
                   },
                   {
                       "path":  "logo.png",
@@ -83,7 +96,11 @@
                   },
                   {
                       "path":  "lueur.ico",
-                      "sha256":  "6817a21cfa71e361a46aeb2125f1ab55825a06eb3e1fe500a887ee0600da6fed"
+                      "sha256":  "cacbecd33c7259183948d78018ad88d8edfeabf789cfa33912c6da6fe5476462"
+                  },
+                  {
+                      "path":  "manifest.json",
+                      "sha256":  "548af913de0295dc34986606bcefcf52a87d284826235b22d269534ca7d1b277"
                   },
                   {
                       "path":  "procedures.js",
@@ -91,7 +108,7 @@
                   },
                   {
                       "path":  "README.md",
-                      "sha256":  "f7804af90333d752680633d5ebc79e178b858103a997839212fdd9684052e376"
+                      "sha256":  "563837e189893b1e70f1cd618c0b8da934f3a2b52a02db6fdd90589b05fbe5cf"
                   },
                   {
                       "path":  "relations.js",
